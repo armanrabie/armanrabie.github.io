@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no" />
+    <title>In It</title>
+    <meta name="theme-color" content="#070A22" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Check in with your partner every day." />
+    <!-- A private app, not a public site: keep it out of search results. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="In It" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #070a22;
+        color-scheme: dark;
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Feels like an app: holding a message opens its menu, not the browser's text selection. */
+      #root {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      input,
+      textarea {
+        outline: none;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      ::selection {
+        background: rgba(0, 82, 255, 0.55);
+      }
+    </style>
+  <meta name="theme-color" content="#070A22">
+<link rel="icon" href="/favicon.ico"/></head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!-- Splash: the icon on the arena, nothing else. It fades away the moment the app has drawn its first words. -->
+    <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#070a22;z-index:10;transition:opacity .3s ease">
+      <img src="/icon-192.png" width="96" height="96" alt="" style="border-radius:22px" />
+    </div>
+    <script>
+      (function () {
+        var splash = document.getElementById('splash');
+        var root = document.getElementById('root');
+        var gone = false;
+        function done() {
+          if (gone) return;
+          gone = true;
+          splash.style.opacity = '0';
+          splash.style.pointerEvents = 'none';
+          setTimeout(function () { splash.remove(); }, 320);
+        }
+        var watch = new MutationObserver(function () {
+          if (root.innerText && root.innerText.trim().length > 0) { watch.disconnect(); done(); }
+        });
+        watch.observe(root, { childList: true, subtree: true, characterData: true });
+        setTimeout(done, 8000);
+      })();
+    </script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    </script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js" defer></script><script src="/_expo/static/js/web/__common-e363bc32817f0386390a7ebc06e564aa.js" defer></script><script src="/_expo/static/js/web/entry-432f6d6d39fed25793639274de930305.js" defer></script>
+</body>
+</html>
